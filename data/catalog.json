@@ -1,0 +1,1439 @@
+{
+  "version": "1.2",
+  "data_class": "PUBLIC_GENERIC_TEACHING",
+  "devices": [
+    {
+      "id": "PV-MOD",
+      "name": "光伏组件与组串",
+      "system": "PV",
+      "layer": "一次",
+      "principle": "组件将光能转为直流电，组串形成逆变器直流输入。",
+      "interfaces": [
+        "DC端口",
+        "组串标识",
+        "设计参数"
+      ],
+      "focus": "核对组串归属、铭牌及批准设计边界。",
+      "source": "第1章 §1.4；第3章 §3.2"
+    },
+    {
+      "id": "PV-INV",
+      "name": "光伏逆变器",
+      "system": "PV",
+      "layer": "一次 / 控制",
+      "principle": "MPPT及DC/AC转换，输出交流电并提供状态、测量与告警。",
+      "interfaces": [
+        "DC输入",
+        "AC输出",
+        "通信",
+        "保护反馈"
+      ],
+      "focus": "SN、交流回路、箱变绕组、通信分组、固件与监控对象关联。",
+      "source": "第1章 §1.4；第3章 §3.2"
+    },
+    {
+      "id": "PV-LV",
+      "name": "低压交流汇集及开关",
+      "system": "PV",
+      "layer": "一次",
+      "principle": "汇集逆变器交流馈线，按批准设计划分电气与保护边界。",
+      "interfaces": [
+        "交流馈线",
+        "开关状态",
+        "保护接口"
+      ],
+      "focus": "回路、设备身份与状态记录核对。",
+      "source": "第1章 §1.4"
+    },
+    {
+      "id": "PV-TX",
+      "name": "光伏子阵箱变",
+      "system": "PV",
+      "layer": "一次",
+      "principle": "将低压交流升至中压集电等级；柜内辅助供电与主回路分开。",
+      "interfaces": [
+        "低压柜",
+        "变压器绕组",
+        "中压柜",
+        "测控接口"
+      ],
+      "focus": "回路、绕组、保护分区和通信柜归属核查。",
+      "source": "第1章 §1.4；培训资料设备认识"
+    },
+    {
+      "id": "MV-FDR",
+      "name": "中压集电线路",
+      "system": "COMMON",
+      "layer": "一次",
+      "principle": "连接各子阵和升压站的中压馈线。",
+      "interfaces": [
+        "馈线",
+        "开关",
+        "保护分区"
+      ],
+      "focus": "核对批准一次图、归属、保护及工程范围。",
+      "source": "第1章 §1.2、§1.4；概念细化"
+    },
+    {
+      "id": "MV-BUS",
+      "name": "升压站中压母线",
+      "system": "COMMON",
+      "layer": "一次",
+      "principle": "汇集不同中压支路，接入点按项目实际设计。",
+      "interfaces": [
+        "中压馈线",
+        "母线",
+        "保护"
+      ],
+      "focus": "区分光储接入点及控制边界。",
+      "source": "第1章 §1.2；概念细化"
+    },
+    {
+      "id": "HV-TX",
+      "name": "升压站主变压器",
+      "system": "COMMON",
+      "layer": "一次",
+      "principle": "中压至高压变换，与子阵箱变为不同设备层级。",
+      "interfaces": [
+        "中压侧",
+        "高压侧",
+        "保护与测控"
+      ],
+      "focus": "仅在合同及批准范围内执行专项测试。",
+      "source": "第1章 §1.2；概念细化"
+    },
+    {
+      "id": "GRID",
+      "name": "高压开关、计量与并网点",
+      "system": "COMMON",
+      "layer": "一次 / 电网",
+      "principle": "连接电站与电网，定义计量、调度及并网边界。",
+      "interfaces": [
+        "高压开关",
+        "计量",
+        "并网点"
+      ],
+      "focus": "专项批准判据、计量边界及站级接口。",
+      "source": "第3章 §3.4；第4章"
+    },
+    {
+      "id": "BAT",
+      "name": "电池单元 ESS",
+      "system": "BESS",
+      "layer": "L1 / 一次",
+      "principle": "电芯、模组、簇或柜形成电池系统，存在储存能量。",
+      "interfaces": [
+        "DC回路",
+        "BMS",
+        "温控",
+        "安全接口"
+      ],
+      "focus": "核对设备身份、实际架构、隔离边界；冷态不等于无电。",
+      "source": "第1章 §1.5；第5章"
+    },
+    {
+      "id": "BMS",
+      "name": "电池管理系统 BMS",
+      "system": "BESS",
+      "layer": "L1",
+      "principle": "采集电池状态、监测保护并提供能力限制及运行允许。",
+      "interfaces": [
+        "电池测量",
+        "状态与告警",
+        "能力限制",
+        "控制接口"
+      ],
+      "focus": "状态数据质量、限制与控制对象一致性。",
+      "source": "第3章 §3.3.5"
+    },
+    {
+      "id": "PCS",
+      "name": "储能变流器 PCS",
+      "system": "BESS",
+      "layer": "L2 / 一次",
+      "principle": "双向交直流功率变换，可独立或集成于储能单元。",
+      "interfaces": [
+        "DC",
+        "AC",
+        "功率指令",
+        "状态反馈"
+      ],
+      "focus": "核对机型、归属、状态机与批准用例。",
+      "source": "第3章 §3.3.6"
+    },
+    {
+      "id": "B-LV",
+      "name": "储能交流汇集及开关",
+      "system": "BESS",
+      "layer": "一次",
+      "principle": "储能交流支路与电气开关关系，按实际集成方式确定。",
+      "interfaces": [
+        "PCS交流接口",
+        "开关状态",
+        "保护"
+      ],
+      "focus": "核对交流路径和安全控制范围。",
+      "source": "第1章 §1.5；概念细化"
+    },
+    {
+      "id": "B-TX",
+      "name": "储能升压单元",
+      "system": "BESS",
+      "layer": "一次",
+      "principle": "交流耦合示例的储能升压接口，可与PCS集成。",
+      "interfaces": [
+        "交流低压",
+        "交流中压",
+        "测控"
+      ],
+      "focus": "核对接入点、绕组和保护分区。",
+      "source": "第1章 §1.5；概念细化"
+    },
+    {
+      "id": "PV-CAB",
+      "name": "光伏子阵通信柜",
+      "system": "PV",
+      "layer": "采集 / 控制",
+      "principle": "容纳实际配置的采集通信与辅助模块；不是单一采集器的同义词。",
+      "interfaces": [
+        "采集器",
+        "交换机",
+        "辅助电源",
+        "外部接口"
+      ],
+      "focus": "实际柜内组成、版本及电气归属。",
+      "source": "第1章 §1.4；培训资料通信柜"
+    },
+    {
+      "id": "LOGGER",
+      "name": "数据采集器",
+      "system": "PV",
+      "layer": "采集 / 控制",
+      "principle": "汇聚逆变器与辅助设备数据，提供上层接口。",
+      "interfaces": [
+        "MBUS或RS485（按机型）",
+        "以太网",
+        "点表"
+      ],
+      "focus": "设备发现、地址、映射、数据质量及版本。",
+      "source": "第2章 §2.6–2.9；第3章 §3.2"
+    },
+    {
+      "id": "CTRL",
+      "name": "储能阵列控制器",
+      "system": "BESS",
+      "layer": "L3",
+      "principle": "汇聚设备状态与分组信息，协调获准控制与联锁。",
+      "interfaces": [
+        "BMS",
+        "PCS",
+        "测温",
+        "站级接口"
+      ],
+      "focus": "分组、控制域、接口与失效策略核对。",
+      "source": "第1章 §1.5.3；第3章 §3.3"
+    },
+    {
+      "id": "DTS",
+      "name": "分布式光纤测温 DTS",
+      "system": "BESS",
+      "layer": "测温",
+      "principle": "获取沿光纤的温度分布；是否配置、覆盖范围及冗余均需核实。",
+      "interfaces": [
+        "测温光纤",
+        "区域映射",
+        "告警接口"
+      ],
+      "focus": "通道与测温区域、告警证据核对。",
+      "source": "第3章 §3.3.7"
+    },
+    {
+      "id": "THERM",
+      "name": "温控系统",
+      "system": "BESS",
+      "layer": "辅助",
+      "principle": "维持设备规定运行环境，形式包括液冷或空调等。",
+      "interfaces": [
+        "温度状态",
+        "告警",
+        "辅助电源"
+      ],
+      "focus": "环境条件、状态记录及机型维护资料。",
+      "source": "第3章 §3.3.7；第6章"
+    },
+    {
+      "id": "FIRE",
+      "name": "消防与探测系统",
+      "system": "BESS",
+      "layer": "安全",
+      "principle": "独立探测、告警及批准的消防联动；不由网页或软件模拟替代。",
+      "interfaces": [
+        "探测",
+        "告警",
+        "独立安全接口"
+      ],
+      "focus": "仅记录获准验证证据及恢复审核。",
+      "source": "第5章 §5.3–5.6"
+    },
+    {
+      "id": "SAFE",
+      "name": "独立保护与急停",
+      "system": "COMMON",
+      "layer": "安全",
+      "principle": "承担项目设计要求的保护和安全功能，软件控制不能代替。",
+      "interfaces": [
+        "保护分区",
+        "独立回路",
+        "状态反馈"
+      ],
+      "focus": "批准C&E、保护边界、独立复核与恢复。",
+      "source": "第4章；第5章"
+    },
+    {
+      "id": "UPS",
+      "name": "UPS与辅助电源",
+      "system": "COMMON",
+      "layer": "辅助",
+      "principle": "为控制、采集及适用辅助设备提供电源，区别于主功率回路。",
+      "interfaces": [
+        "辅助供电",
+        "状态",
+        "告警"
+      ],
+      "focus": "电源归属、允许条件与批准隔离证明。",
+      "source": "第2章；第5章 §5.2"
+    },
+    {
+      "id": "NET",
+      "name": "交换机与光纤网络",
+      "system": "COMMON",
+      "layer": "通信",
+      "principle": "连接设备通信域与站级网络；实际协议、冗余和路由按批准设计。",
+      "interfaces": [
+        "以太网",
+        "光纤",
+        "网络端口"
+      ],
+      "focus": "通信域、链路、冗余、时钟及访问权限。",
+      "source": "第2章 §2.7–2.9"
+    },
+    {
+      "id": "EMS",
+      "name": "能量管理系统 EMS",
+      "system": "BESS",
+      "layer": "L4",
+      "principle": "能量策略与储能协调，具体控制源、优先级按项目确定。",
+      "interfaces": [
+        "调度需求",
+        "设备能力",
+        "策略接口"
+      ],
+      "focus": "适用控制范围、能力限制、预期与实测。",
+      "source": "第3章 §3.4.2"
+    },
+    {
+      "id": "PPC",
+      "name": "电站功率控制 PPC",
+      "system": "COMMON",
+      "layer": "L4",
+      "principle": "按项目策略控制并网点有功/无功等目标。",
+      "interfaces": [
+        "并网点计量",
+        "控制对象",
+        "状态反馈"
+      ],
+      "focus": "点表、控制权、范围、性能证据。",
+      "source": "第1章 §1.5.3；第3章 §3.4"
+    },
+    {
+      "id": "SCADA",
+      "name": "电站监控 SCADA",
+      "system": "COMMON",
+      "layer": "L5",
+      "principle": "监控、测量、告警、事件及批准的调度接口。",
+      "interfaces": [
+        "遥测",
+        "遥信",
+        "事件",
+        "获准控制",
+        "计量"
+      ],
+      "focus": "点号、单位、倍率、时间同步及端到端证据。",
+      "source": "第2章；第3章 §3.2.7–3.2.9"
+    },
+    {
+      "id": "METER",
+      "name": "计量与环境监测",
+      "system": "COMMON",
+      "layer": "反馈",
+      "principle": "记录并网或局部计量及环境状态，计量边界须定义。",
+      "interfaces": [
+        "计量数据",
+        "环境数据",
+        "时间戳"
+      ],
+      "focus": "数据来源、单位、倍率与计量边界。",
+      "source": "第1章 §1.4；第3章 §3.4.4"
+    }
+  ],
+  "stages": [
+    {
+      "id": "G0",
+      "name": "技术与施工就绪",
+      "scope": "技术文件、机型、许可、隔离、缺陷关闭",
+      "output": "就绪审核与阻断问题记录"
+    },
+    {
+      "id": "G1",
+      "name": "辅助电源与通信",
+      "scope": "设备身份、通信域、配置基线、时钟",
+      "output": "批次记录与通信证据"
+    },
+    {
+      "id": "G2",
+      "name": "单机与冷态功能",
+      "scope": "设备状态、单机功能、批准用例",
+      "output": "单机记录及证据"
+    },
+    {
+      "id": "G3",
+      "name": "联锁与接口",
+      "scope": "C&E、点表、失效、恢复",
+      "output": "批准用例、时序、复核"
+    },
+    {
+      "id": "G4",
+      "name": "送电及系统联调",
+      "scope": "专项授权、站级协调与系统验证",
+      "output": "专项试验及状态记录"
+    },
+    {
+      "id": "G5",
+      "name": "性能并网与交付",
+      "scope": "适用性能、SAT、缺陷关闭、交付",
+      "output": "测试报告与签署资料包"
+    }
+  ],
+  "methods": [
+    {
+      "id": "M01",
+      "name": "设备身份与四源一致性",
+      "stages": [
+        "G0",
+        "G1",
+        "G3"
+      ],
+      "devices": [
+        "PV-MOD",
+        "PV-INV",
+        "PV-LV",
+        "PV-TX",
+        "BAT",
+        "BMS",
+        "PCS",
+        "B-LV",
+        "B-TX",
+        "CTRL",
+        "LOGGER",
+        "SCADA"
+      ],
+      "principle": "比对设计、现场、控制配置、监控对象的身份及关系，而非只看数量。",
+      "input": "批准台账与只读快照（含版本、时间）",
+      "criterion": "项目批准映射与独立复核；缺失数据不判合格。",
+      "evidence": "差异清单、源数据索引、复核与整改后回读。",
+      "source": "第2章 §2.6；第8章 §8.3.5"
+    },
+    {
+      "id": "M02",
+      "name": "技术配置与版本核查",
+      "stages": [
+        "G0",
+        "G1",
+        "G2"
+      ],
+      "devices": [
+        "PV-INV",
+        "PV-TX",
+        "PV-CAB",
+        "LOGGER",
+        "BAT",
+        "BMS",
+        "PCS",
+        "CTRL",
+        "EMS",
+        "PPC",
+        "SCADA"
+      ],
+      "principle": "核对批准基线与实际快照；变更后保留旧版本。",
+      "input": "机型、固件、批准图纸与配置基线",
+      "criterion": "匹配获批版本和适用范围，未经批准不得修改。",
+      "evidence": "版本清单、配置差异及批准记录。",
+      "source": "第2章 §2.1；第3章 §3.2"
+    },
+    {
+      "id": "M03",
+      "name": "通信网络与时间同步",
+      "stages": [
+        "G1",
+        "G3"
+      ],
+      "devices": [
+        "PV-INV",
+        "PV-CAB",
+        "LOGGER",
+        "NET",
+        "CTRL",
+        "BMS",
+        "PCS",
+        "DTS",
+        "SCADA",
+        "EMS",
+        "PPC",
+        "METER"
+      ],
+      "principle": "区分物理链路、协议、逻辑地址、网络域及时间同步。",
+      "input": "批准拓扑、接口资料、只读通信记录",
+      "criterion": "项目批准链路和数据质量要求。",
+      "evidence": "通信报告、时间同步与地址差异记录。",
+      "source": "第2章 §2.7–2.9"
+    },
+    {
+      "id": "M04",
+      "name": "监控点表与端到端证据",
+      "stages": [
+        "G1",
+        "G3"
+      ],
+      "devices": [
+        "PV-INV",
+        "PV-TX",
+        "LOGGER",
+        "CTRL",
+        "BMS",
+        "PCS",
+        "DTS",
+        "THERM",
+        "FIRE",
+        "SAFE",
+        "METER",
+        "SCADA",
+        "PPC"
+      ],
+      "principle": "验证源对象、点号、语义、单位、倍率、时间及反馈对应。",
+      "input": "批准点表与只读快照、授权测试包",
+      "criterion": "预期与实际证据按批准判据逐项比较。",
+      "evidence": "双端记录、点表版本、数据质量记录。",
+      "source": "第3章 §3.2.7–3.2.9"
+    },
+    {
+      "id": "M05",
+      "name": "单机功能与状态机验证",
+      "stages": [
+        "G2"
+      ],
+      "devices": [
+        "PV-INV",
+        "PV-CAB",
+        "LOGGER",
+        "BAT",
+        "BMS",
+        "PCS",
+        "CTRL",
+        "DTS",
+        "THERM",
+        "UPS"
+      ],
+      "principle": "区分在线、正常状态、指令接受与实际功能，分别记录。",
+      "input": "机型文件、批准测试用例、安全条件",
+      "criterion": "项目批准预期状态与实测证据；不以在线代替通过。",
+      "evidence": "单机用例结果与原始日志索引。",
+      "source": "第3章 §3.2–3.3"
+    },
+    {
+      "id": "M06",
+      "name": "分批状态准入分析",
+      "stages": [
+        "G0",
+        "G1",
+        "G2"
+      ],
+      "devices": [
+        "PV-CAB",
+        "LOGGER",
+        "CTRL",
+        "UPS",
+        "BMS",
+        "PCS",
+        "SAFE"
+      ],
+      "principle": "离线检查依赖、文件及阻断条件，输出待审核清单。",
+      "input": "批准阶段计划、隔离证明、依赖与责任记录",
+      "criterion": "全部必需资料与独立审核；不生成操作许可。",
+      "evidence": "批次状态记录、阻断项及复核意见。",
+      "source": "第2章 §2.3；第8章 §8.3.2"
+    },
+    {
+      "id": "M07",
+      "name": "C&E因果与恢复证据核验",
+      "stages": [
+        "G3"
+      ],
+      "devices": [
+        "CTRL",
+        "BMS",
+        "PCS",
+        "DTS",
+        "FIRE",
+        "THERM",
+        "SAFE",
+        "SCADA",
+        "PV-INV"
+      ],
+      "principle": "将事件语义、对象、预期响应、实测时序和恢复证据关联。",
+      "input": "批准C&E、测试包与已取得的原始证据",
+      "criterion": "项目批准动作边界和判据；缺失证据保持未判定。",
+      "evidence": "事件、响应、时序、恢复及独立审核记录。",
+      "source": "第3章 §3.3.3；第5章；第8章 §8.3.3–4"
+    },
+    {
+      "id": "M08",
+      "name": "站级系统集成与联调",
+      "stages": [
+        "G3",
+        "G4"
+      ],
+      "devices": [
+        "CTRL",
+        "EMS",
+        "PPC",
+        "SCADA",
+        "PV-INV",
+        "PCS",
+        "BMS",
+        "METER",
+        "NET"
+      ],
+      "principle": "确认控制来源、能力限制、控制对象、反馈及计量边界。",
+      "input": "批准接口矩阵、控制权及专项试验记录",
+      "criterion": "实际项目批准目标与端到端证据。",
+      "evidence": "系统联调报告、状态与反馈记录。",
+      "source": "第3章 §3.4.2"
+    },
+    {
+      "id": "M09",
+      "name": "性能与计量分析",
+      "stages": [
+        "G5"
+      ],
+      "devices": [
+        "PV-INV",
+        "BAT",
+        "PCS",
+        "EMS",
+        "PPC",
+        "METER",
+        "GRID"
+      ],
+      "principle": "在同一计量边界和批准试验条件下比较容量、效率或响应。",
+      "input": "已批准试验数据、计量边界、有效样本",
+      "criterion": "批准合同与试验判据，不设通用阈值。",
+      "evidence": "原始测量、计算公式、报告与审批。",
+      "source": "第3章 §3.4.3–4"
+    },
+    {
+      "id": "M10",
+      "name": "涉网与构网专项证据审查",
+      "stages": [
+        "G4",
+        "G5"
+      ],
+      "devices": [
+        "HV-TX",
+        "GRID",
+        "MV-BUS",
+        "MV-FDR",
+        "PPC",
+        "EMS",
+        "PCS",
+        "SAFE"
+      ],
+      "principle": "识别适用专项试验及授权边界，不默认所有项目需要构网。",
+      "input": "合同范围、批准并网/专项试验文件",
+      "criterion": "由专业授权人员按项目判据判定。",
+      "evidence": "专项报告、审批与原始证据索引。",
+      "source": "第3章 §3.4.5–6"
+    },
+    {
+      "id": "M11",
+      "name": "故障诊断与缺陷闭环",
+      "stages": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "devices": [
+        "PV-INV",
+        "PV-TX",
+        "BAT",
+        "BMS",
+        "PCS",
+        "CTRL",
+        "NET",
+        "LOGGER",
+        "DTS",
+        "THERM",
+        "FIRE",
+        "SAFE",
+        "SCADA",
+        "EMS",
+        "PPC",
+        "UPS"
+      ],
+      "principle": "按证据区分线索、确认故障、影响与复验，不猜测根因。",
+      "input": "告警、时间线、现场复核、批准配置",
+      "criterion": "缺陷责任与根因有证据、整改及复测经审核。",
+      "evidence": "NCR、故障记录、复测与关闭证据。",
+      "source": "第3章 §3.5；第4章 §4.5"
+    },
+    {
+      "id": "M12",
+      "name": "变更恢复与交付回归",
+      "stages": [
+        "G3",
+        "G5"
+      ],
+      "devices": [
+        "PV-INV",
+        "PV-TX",
+        "CTRL",
+        "BMS",
+        "PCS",
+        "LOGGER",
+        "NET",
+        "SCADA",
+        "EMS",
+        "PPC",
+        "SAFE",
+        "UPS"
+      ],
+      "principle": "基线、配置备份、变更范围与回归测试关联。",
+      "input": "批准版本、移交资料、维护/变更记录",
+      "criterion": "配置恢复与受影响范围经独立复核。",
+      "evidence": "回归记录、交接签署、有效配置索引。",
+      "source": "第6章 §6.3；第7章 §7.3–4"
+    }
+  ],
+  "cases": [
+    {
+      "id": "T01",
+      "device": "PV-INV",
+      "stage": "G0",
+      "method": "M01",
+      "name": "逆变器身份与回路归属",
+      "expected": "设计、现场、配置、监控对象一致或差异经复核。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T02",
+      "device": "PV-TX",
+      "stage": "G0",
+      "method": "M01",
+      "name": "箱变与逆变器归属",
+      "expected": "设备与绕组、交流馈线对应有批准资料支持。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T03",
+      "device": "PV-CAB",
+      "stage": "G1",
+      "method": "M06",
+      "name": "通信柜辅助条件审查",
+      "expected": "前置资料齐全且无未关闭阻断项，待人工审核。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T04",
+      "device": "LOGGER",
+      "stage": "G1",
+      "method": "M03",
+      "name": "采集器通信及时间证据",
+      "expected": "地址、链路及时间记录符合批准要求。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T05",
+      "device": "PV-INV",
+      "stage": "G2",
+      "method": "M02",
+      "name": "逆变器配置基线审查",
+      "expected": "实际只读快照与批准基线一致或差异获批。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T06",
+      "device": "PV-INV",
+      "stage": "G2",
+      "method": "M05",
+      "name": "逆变器单机功能证据",
+      "expected": "实际状态与批准用例预期匹配。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T07",
+      "device": "SCADA",
+      "stage": "G3",
+      "method": "M04",
+      "name": "光伏遥测遥信及对象映射",
+      "expected": "源对象、点号、单位与双端证据对应。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T08",
+      "device": "PPC",
+      "stage": "G4",
+      "method": "M08",
+      "name": "站级控制与计量反馈审查",
+      "expected": "批准专项试验的目标、反馈及时间证据完整。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T09",
+      "device": "METER",
+      "stage": "G5",
+      "method": "M09",
+      "name": "光伏性能计量证据",
+      "expected": "计量边界一致，计算可追溯。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T10",
+      "device": "BAT",
+      "stage": "G0",
+      "method": "M01",
+      "name": "电池单元身份与关联核验",
+      "expected": "实物、设计及控制对象关联经复核。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T11",
+      "device": "PCS",
+      "stage": "G1",
+      "method": "M01",
+      "name": "PCS归属四源校验",
+      "expected": "设备身份及控制分组差异可追溯。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T12",
+      "device": "UPS",
+      "stage": "G1",
+      "method": "M06",
+      "name": "辅助电源依赖资料审查",
+      "expected": "批准依赖及隔离记录可追溯。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T13",
+      "device": "BMS",
+      "stage": "G2",
+      "method": "M05",
+      "name": "BMS状态与能力限制证据",
+      "expected": "状态、测量、限制信息与批准用例一致。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T14",
+      "device": "PCS",
+      "stage": "G2",
+      "method": "M05",
+      "name": "PCS状态机证据",
+      "expected": "各状态证据独立记录，不以在线替代功能。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T15",
+      "device": "DTS",
+      "stage": "G2",
+      "method": "M05",
+      "name": "测温覆盖及状态记录",
+      "expected": "测温通道与区域关联，状态记录满足批准要求。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T16",
+      "device": "CTRL",
+      "stage": "G3",
+      "method": "M07",
+      "name": "阵列C&E及控制对象核验",
+      "expected": "事件、对象、响应、恢复证据及批准判据完整。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T17",
+      "device": "FIRE",
+      "stage": "G3",
+      "method": "M07",
+      "name": "消防接口证据审核",
+      "expected": "已授权测试记录及独立安全边界证据完整。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T18",
+      "device": "SAFE",
+      "stage": "G3",
+      "method": "M07",
+      "name": "独立安全回路证据审核",
+      "expected": "获准用例、恢复记录及独立复核齐全。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T19",
+      "device": "EMS",
+      "stage": "G4",
+      "method": "M08",
+      "name": "EMS与储能协调证据",
+      "expected": "控制来源、能力限制、实际反馈与批准文件匹配。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T20",
+      "device": "PCS",
+      "stage": "G5",
+      "method": "M09",
+      "name": "储能性能及效率证据",
+      "expected": "计量边界、样本及原始数据与批准方案一致。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T21",
+      "device": "GRID",
+      "stage": "G5",
+      "method": "M10",
+      "name": "涉网专项试验报告审核",
+      "expected": "适用范围与专业批准报告齐全。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T22",
+      "device": "NET",
+      "stage": "G5",
+      "method": "M12",
+      "name": "网络变更及回归证据",
+      "expected": "版本、变更范围、复测和交付可追溯。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T23",
+      "device": "PCS",
+      "stage": "G3",
+      "method": "M11",
+      "name": "设备错配整改复测",
+      "expected": "差异真值经确认，整改及回读证据完整。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T24",
+      "device": "CTRL",
+      "stage": "G5",
+      "method": "M12",
+      "name": "控制配置备份与交接",
+      "expected": "批准配置、恢复边界及移交签署可追溯。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T25",
+      "device": "THERM",
+      "stage": "G2",
+      "method": "M05",
+      "name": "温控状态证据",
+      "expected": "批准用例及环境条件对应。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T26",
+      "device": "NET",
+      "stage": "G1",
+      "method": "M03",
+      "name": "网络拓扑与地址核验",
+      "expected": "物理拓扑、通信域、地址与批准设计对应。",
+      "status": "模板 / 待项目批准"
+    },
+    {
+      "id": "T27",
+      "device": "HV-TX",
+      "stage": "G5",
+      "method": "M10",
+      "name": "升压站主变专项范围核验",
+      "expected": "合同及授权范围内的专项资料齐全；不默认适用。",
+      "status": "模板 / 待项目批准"
+    }
+  ],
+  "relations": [
+    {
+      "kind": "power",
+      "from_": "PV-MOD",
+      "to": "PV-INV",
+      "label": "DC",
+      "direction": "单向示意"
+    },
+    {
+      "kind": "power",
+      "from_": "PV-INV",
+      "to": "PV-LV",
+      "label": "LV AC",
+      "direction": "单向示意"
+    },
+    {
+      "kind": "power",
+      "from_": "PV-LV",
+      "to": "PV-TX",
+      "label": "交流汇集",
+      "direction": "单向示意"
+    },
+    {
+      "kind": "power",
+      "from_": "PV-TX",
+      "to": "MV-FDR",
+      "label": "LV/MV",
+      "direction": "单向示意"
+    },
+    {
+      "kind": "power",
+      "from_": "MV-FDR",
+      "to": "MV-BUS",
+      "label": "中压集电",
+      "direction": "双向可能"
+    },
+    {
+      "kind": "power",
+      "from_": "MV-BUS",
+      "to": "HV-TX",
+      "label": "中压侧",
+      "direction": "双向可能"
+    },
+    {
+      "kind": "power",
+      "from_": "HV-TX",
+      "to": "GRID",
+      "label": "高压侧",
+      "direction": "双向可能"
+    },
+    {
+      "kind": "power",
+      "from_": "BAT",
+      "to": "PCS",
+      "label": "DC",
+      "direction": "双向"
+    },
+    {
+      "kind": "power",
+      "from_": "PCS",
+      "to": "B-LV",
+      "label": "AC",
+      "direction": "双向"
+    },
+    {
+      "kind": "power",
+      "from_": "B-LV",
+      "to": "B-TX",
+      "label": "交流汇集",
+      "direction": "双向"
+    },
+    {
+      "kind": "power",
+      "from_": "B-TX",
+      "to": "MV-BUS",
+      "label": "中压馈线示意",
+      "direction": "双向"
+    },
+    {
+      "kind": "network",
+      "from_": "PV-INV",
+      "to": "LOGGER",
+      "label": "MBUS / RS485 按机型",
+      "direction": "逻辑关联"
+    },
+    {
+      "kind": "network",
+      "from_": "LOGGER",
+      "to": "PV-CAB",
+      "label": "柜内组成核查",
+      "direction": "逻辑关联"
+    },
+    {
+      "kind": "network",
+      "from_": "LOGGER",
+      "to": "NET",
+      "label": "以太网 / 光纤按设计",
+      "direction": "逻辑关联"
+    },
+    {
+      "kind": "network",
+      "from_": "CTRL",
+      "to": "NET",
+      "label": "阵列网络",
+      "direction": "逻辑关联"
+    },
+    {
+      "kind": "network",
+      "from_": "BMS",
+      "to": "CTRL",
+      "label": "按机型",
+      "direction": "逻辑关联"
+    },
+    {
+      "kind": "network",
+      "from_": "PCS",
+      "to": "CTRL",
+      "label": "按机型",
+      "direction": "逻辑关联"
+    },
+    {
+      "kind": "network",
+      "from_": "DTS",
+      "to": "CTRL",
+      "label": "按接口",
+      "direction": "逻辑关联"
+    },
+    {
+      "kind": "network",
+      "from_": "NET",
+      "to": "SCADA",
+      "label": "站级通信",
+      "direction": "逻辑关联"
+    },
+    {
+      "kind": "network",
+      "from_": "NET",
+      "to": "EMS",
+      "label": "站级通信",
+      "direction": "逻辑关联"
+    },
+    {
+      "kind": "network",
+      "from_": "NET",
+      "to": "PPC",
+      "label": "站级通信",
+      "direction": "逻辑关联"
+    },
+    {
+      "kind": "control",
+      "from_": "PPC",
+      "to": "PV-INV",
+      "label": "功率控制对象；经实际批准路径",
+      "direction": "功能方向"
+    },
+    {
+      "kind": "control",
+      "from_": "PPC",
+      "to": "EMS",
+      "label": "站级目标协调；角色按项目",
+      "direction": "功能方向"
+    },
+    {
+      "kind": "control",
+      "from_": "EMS",
+      "to": "CTRL",
+      "label": "策略与协调",
+      "direction": "功能方向"
+    },
+    {
+      "kind": "control",
+      "from_": "CTRL",
+      "to": "PCS",
+      "label": "获准控制对象",
+      "direction": "功能方向"
+    },
+    {
+      "kind": "control",
+      "from_": "BMS",
+      "to": "PCS",
+      "label": "能力限制；实际路由待核",
+      "direction": "功能方向"
+    },
+    {
+      "kind": "feedback",
+      "from_": "PV-INV",
+      "to": "LOGGER",
+      "label": "测量及状态",
+      "direction": "数据方向"
+    },
+    {
+      "kind": "feedback",
+      "from_": "PV-TX",
+      "to": "LOGGER",
+      "label": "测控信息按接口",
+      "direction": "数据方向"
+    },
+    {
+      "kind": "feedback",
+      "from_": "LOGGER",
+      "to": "SCADA",
+      "label": "遥测遥信",
+      "direction": "数据方向"
+    },
+    {
+      "kind": "feedback",
+      "from_": "PCS",
+      "to": "CTRL",
+      "label": "功率及状态",
+      "direction": "数据方向"
+    },
+    {
+      "kind": "feedback",
+      "from_": "BMS",
+      "to": "CTRL",
+      "label": "状态及限制",
+      "direction": "数据方向"
+    },
+    {
+      "kind": "feedback",
+      "from_": "DTS",
+      "to": "CTRL",
+      "label": "测温数据",
+      "direction": "数据方向"
+    },
+    {
+      "kind": "feedback",
+      "from_": "THERM",
+      "to": "CTRL",
+      "label": "温控状态",
+      "direction": "数据方向"
+    },
+    {
+      "kind": "feedback",
+      "from_": "CTRL",
+      "to": "SCADA",
+      "label": "状态及告警",
+      "direction": "数据方向"
+    },
+    {
+      "kind": "feedback",
+      "from_": "METER",
+      "to": "PPC",
+      "label": "计量反馈",
+      "direction": "数据方向"
+    },
+    {
+      "kind": "feedback",
+      "from_": "METER",
+      "to": "SCADA",
+      "label": "计量数据",
+      "direction": "数据方向"
+    },
+    {
+      "kind": "feedback",
+      "from_": "FIRE",
+      "to": "SCADA",
+      "label": "获准告警接口",
+      "direction": "数据方向"
+    },
+    {
+      "kind": "safety",
+      "from_": "FIRE",
+      "to": "SAFE",
+      "label": "独立安全边界核查",
+      "direction": "功能关联非动作路径"
+    },
+    {
+      "kind": "safety",
+      "from_": "BMS",
+      "to": "SAFE",
+      "label": "保护关联待核",
+      "direction": "功能关联非动作路径"
+    },
+    {
+      "kind": "safety",
+      "from_": "SAFE",
+      "to": "PCS",
+      "label": "批准保护作用范围",
+      "direction": "功能关联非动作路径"
+    },
+    {
+      "kind": "safety",
+      "from_": "SAFE",
+      "to": "PV-INV",
+      "label": "批准保护作用范围",
+      "direction": "功能关联非动作路径"
+    },
+    {
+      "kind": "safety",
+      "from_": "DTS",
+      "to": "SAFE",
+      "label": "测温事件语义关联；非默认直连",
+      "direction": "功能关联非动作路径"
+    },
+    {
+      "kind": "safety",
+      "from_": "SAFE",
+      "to": "CTRL",
+      "label": "状态反馈与协调",
+      "direction": "功能关联非动作路径"
+    },
+    {
+      "kind": "aux",
+      "from_": "UPS",
+      "to": "PV-CAB",
+      "label": "辅助供电按设计",
+      "direction": "供电关系候选"
+    },
+    {
+      "kind": "aux",
+      "from_": "UPS",
+      "to": "LOGGER",
+      "label": "辅助供电按设计",
+      "direction": "供电关系候选"
+    },
+    {
+      "kind": "aux",
+      "from_": "UPS",
+      "to": "CTRL",
+      "label": "辅助供电按设计",
+      "direction": "供电关系候选"
+    },
+    {
+      "kind": "aux",
+      "from_": "UPS",
+      "to": "NET",
+      "label": "辅助供电按设计",
+      "direction": "供电关系候选"
+    },
+    {
+      "kind": "aux",
+      "from_": "UPS",
+      "to": "BMS",
+      "label": "供电依赖待核",
+      "direction": "供电关系候选"
+    },
+    {
+      "kind": "aux",
+      "from_": "UPS",
+      "to": "DTS",
+      "label": "供电依赖待核",
+      "direction": "供电关系候选"
+    },
+    {
+      "kind": "aux",
+      "from_": "UPS",
+      "to": "FIRE",
+      "label": "独立供电要求待核",
+      "direction": "供电关系候选"
+    },
+    {
+      "kind": "aux",
+      "from_": "UPS",
+      "to": "THERM",
+      "label": "仅核查供电依赖，不表示由UPS直接供电",
+      "direction": "供电关系候选"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "A",
+      "name": "适配档案 A · 分体式阵列",
+      "desc": "电池单元、PCS与阵列控制分开识别；匿名历史案例仅用于关系教学，不披露规模及机型。",
+      "status": "已有方法依据；具体机型待确认",
+      "devices": [
+        "BAT",
+        "BMS",
+        "PCS",
+        "CTRL",
+        "DTS",
+        "B-TX"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "适配档案 B · 系统集成型",
+      "desc": "按实际集成责任方识别电池、PCS、EMS、温控与消防接口。",
+      "status": "适配研究占位；未经厂家验证",
+      "devices": [
+        "BAT",
+        "BMS",
+        "PCS",
+        "EMS",
+        "THERM",
+        "FIRE"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "适配档案 C · 逆变升压集成型",
+      "desc": "研究逆变、低压汇集、箱变及站控之间的功能边界；不推定设备结构。",
+      "status": "适配研究占位；未经厂家验证",
+      "devices": [
+        "PV-INV",
+        "PV-TX",
+        "PV-CAB",
+        "LOGGER",
+        "PPC"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "适配档案 D · 集成式储能单元",
+      "desc": "研究电池及变流功能集成后的接口、控制边界与证据要求。",
+      "status": "适配研究占位；未经厂家验证",
+      "devices": [
+        "BAT",
+        "BMS",
+        "PCS",
+        "B-TX",
+        "CTRL",
+        "EMS"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "1",
+      "name": "系统与研究边界",
+      "summary": "光储一次、二次及功能层级；实际合同与专项权限决定范围。",
+      "links": "设备、六类关系、适配档案"
+    },
+    {
+      "id": "2",
+      "name": "调测部署与技术准备",
+      "summary": "文件版本、WBS、设备主数据、四源校验、通信与资源。",
+      "links": "G0/G1、方法M01–M03、M06"
+    },
+    {
+      "id": "3",
+      "name": "技术方法与实施程序",
+      "summary": "PV和BESS并行主线；分阶段用例、C&E与专项性能。",
+      "links": "G0–G5、方法库、用例库"
+    },
+    {
+      "id": "4",
+      "name": "质量验收",
+      "summary": "FAT/SAT证据承接、ITP控制点、NCR与独立签署。",
+      "links": "质量记录及用例证据"
+    },
+    {
+      "id": "5",
+      "name": "安全保证",
+      "summary": "许可、隔离、残余风险、停工、恢复；网页不执行控制。",
+      "links": "阶段阻断、C&E审核、独立安全边界"
+    },
+    {
+      "id": "6",
+      "name": "环境及运维",
+      "summary": "高温、高湿、降雨、受潮腐蚀、维护分级和复测。",
+      "links": "维护、故障及回归用例"
+    },
+    {
+      "id": "7",
+      "name": "成品保护与交付",
+      "summary": "配置冻结、备份、移交资料、质保及回归。",
+      "links": "交付清单、M12"
+    },
+    {
+      "id": "8",
+      "name": "科研与成果推广",
+      "summary": "三项核心技术、一项配套研究、八项评价指标与九项成果。",
+      "links": "实验、科研指标与标准"
+    }
+  ]
+}
